@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biomedical-time-series-agent"
+version = "0.1.0"
+description = "Local biomedical ECG time-series classification agent"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "wfdb==6.3.0",
+    "neurokit2==0.3.0",
+    "langgraph==1.3.6",
+    "torch==2.16.0+cpu",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "ruff>=0.14,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["biomedical_time_series_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = [".venv", "datasets", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+line-ending = "lf"

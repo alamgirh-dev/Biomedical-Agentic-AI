@@ -1,0 +1,50 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Test and quality caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local datasets
+01-biomedical-time-series-agent/datasets/
+01-biomedical-time-series-agent/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3/
+
+# Generated dataset-derived labels
+01-biomedical-time-series-agent/artifacts/ptbxl_labels.csv
+
+# Temporary and log files
+*.tmp
+*.temp
+*.log
+*.swp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local caches
+.cache/

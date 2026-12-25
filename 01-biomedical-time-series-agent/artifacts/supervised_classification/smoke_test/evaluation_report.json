@@ -1,0 +1,163 @@
+{
+  "task": "PTB-XL native five-superclass multi-label ECG classification",
+  "run_mode": "smoke_test",
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "target_columns": [
+    "label_NORM",
+    "label_MI",
+    "label_STTC",
+    "label_CD",
+    "label_HYP"
+  ],
+  "dataset_dir": "F:\\Biomedical-Agentic-AI\\01-biomedical-time-series-agent\\ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3",
+  "labels_csv": "F:\\Biomedical-Agentic-AI\\01-biomedical-time-series-agent\\artifacts\\ptbxl_labels.csv",
+  "metadata_csv": "F:\\Biomedical-Agentic-AI\\01-biomedical-time-series-agent\\ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3\\ptbxl_database.csv",
+  "split": {
+    "train_folds": "1-8",
+    "validation_fold": 9,
+    "test_fold": 10,
+    "train_records": 16,
+    "validation_records": 16,
+    "test_records": 16,
+    "available_train_records": 17073,
+    "available_validation_records": 2145,
+    "available_test_records": 2157,
+    "excluded_all_zero_label_records": 424
+  },
+  "input": {
+    "sampling_frequency_hz": 100,
+    "samples_per_lead": 1000,
+    "lead_count": 12,
+    "normalization": "training-fold global per-lead mean and standard deviation"
+  },
+  "training": {
+    "device": "cpu",
+    "best_epoch": 1,
+    "best_validation_loss": 2.1772907972335815,
+    "epochs_requested": 1,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "positive_weights": {
+      "NORM": 0.06666667014360428,
+      "MI": 15.0,
+      "STTC": 15.0,
+      "CD": 15.0,
+      "HYP": 15.0
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.1284944415092468,
+        "validation_loss": 2.1772907972335815,
+        "validation_micro_f1": 0.42424242424242425,
+        "validation_macro_f1": 0.4063492063492064
+      }
+    ]
+  },
+  "test": {
+    "loss": 2.1754300594329834,
+    "metrics": {
+      "threshold": 0.5,
+      "micro_precision": 0.24675324675324675,
+      "micro_recall": 1.0,
+      "micro_f1": 0.3958333333333333,
+      "macro_f1": 0.3839781271360219,
+      "exact_match_accuracy": 0.0,
+      "per_class": {
+        "NORM": {
+          "support": 6,
+          "true_positive": 6,
+          "false_positive": 10,
+          "false_negative": 0,
+          "precision": 0.375,
+          "recall": 1.0,
+          "f1": 0.5454545454545454
+        },
+        "MI": {
+          "support": 2,
+          "true_positive": 2,
+          "false_positive": 11,
+          "false_negative": 0,
+          "precision": 0.15384615384615385,
+          "recall": 1.0,
+          "f1": 0.2666666666666667
+        },
+        "STTC": {
+          "support": 3,
+          "true_positive": 3,
+          "false_positive": 13,
+          "false_negative": 0,
+          "precision": 0.1875,
+          "recall": 1.0,
+          "f1": 0.3157894736842105
+        },
+        "CD": {
+          "support": 5,
+          "true_positive": 5,
+          "false_positive": 11,
+          "false_negative": 0,
+          "precision": 0.3125,
+          "recall": 1.0,
+          "f1": 0.47619047619047616
+        },
+        "HYP": {
+          "support": 3,
+          "true_positive": 3,
+          "false_positive": 13,
+          "false_negative": 0,
+          "precision": 0.1875,
+          "recall": 1.0,
+          "f1": 0.3157894736842105
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "checkpoint": "artifacts\\supervised_classification\\smoke_test\\ptbxl_five_superclass_cnn.pt",
+    "report": "artifacts\\supervised_classification\\smoke_test\\evaluation_report.json",
+    "training_history": "artifacts\\supervised_classification\\smoke_test\\training_history.json"
+  },
+  "smoke_test_details": {
+    "max_records_per_split": 16,
+    "epochs": 1,
+    "batch_size": 8,
+    "runtime_limit_seconds": 900,
+    "elapsed_seconds": 36.45480849999876,
+    "train_label_coverage": {
+      "NORM": {
+        "positive": 15,
+        "negative": 1
+      },
+      "MI": {
+        "positive": 1,
+        "negative": 15
+      },
+      "STTC": {
+        "positive": 1,
+        "negative": 15
+      },
+      "CD": {
+        "positive": 1,
+        "negative": 15
+      },
+      "HYP": {
+        "positive": 1,
+        "negative": 15
+      }
+    }
+  },
+  "limitations": [
+    "Targets are PTB-XL native superclasses, not verified ECG-Agent official classes.",
+    "This is a research prototype and not a medical diagnostic device.",
+    "Reported threshold-based metrics use a fixed probability threshold of 0.5.",
+    "Smoke-test metrics from a small selected subset must not be interpreted as representative model performance."
+  ]
+}
