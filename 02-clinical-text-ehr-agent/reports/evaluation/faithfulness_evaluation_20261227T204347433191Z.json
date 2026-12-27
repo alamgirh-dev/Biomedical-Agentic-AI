@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "clinical-summary-faithfulness-synthetic-v1",
+  "model": "qwen2.5:3b",
+  "evaluation_type": "deterministic_textual_screening",
+  "data_scope": "synthetic_only",
+  "started_at": "2026-12-27T20:41:32.223892+00:00",
+  "completed_at": "2026-12-27T20:43:47.432789+00:00",
+  "execution_status": "COMPLETED",
+  "case_counts": {
+    "total": 4,
+    "evaluated": 4,
+    "execution_errors": 0
+  },
+  "suite_metadata": {
+    "purpose": "Synthetic evaluation cases for faithful clinical text summarization.",
+    "data_provenance": "All cases are fictional and manually authored for software evaluation. No real patient information or external clinical dataset is included.",
+    "research_alignment": {
+      "primary_task": "Faithful clinical text summarization",
+      "primary_research_reference": "S08 AgenticSum",
+      "reported_evaluation_dimensions": [
+        "BLEU-1",
+        "BLEU-2",
+        "ROUGE-L",
+        "BERTScore",
+        "Hallucination",
+        "Factual Consistency",
+        "Completeness",
+        "Coherence"
+      ],
+      "metric_status": "These are research-reported evaluation dimensions. This fixture does not calculate any of them.",
+      "scope_note": "The cases support fact-level review and later evaluation implementation. They do not reproduce the original AgenticSum benchmark."
+    },
+    "evaluation_policy": {
+      "fact_preservation": "Evaluate each required fact independently. A fact is preserved only when its meaning, value, polarity, and relevant context remain correct.",
+      "numerical_preservation": "Check the exact numerical value, unit, and temporal context where applicable.",
+      "negation_preservation": "A negated source fact must not become an affirmed summary claim. Omission of a critical negation must also be recorded.",
+      "missing_information": "Information not present in the source must remain unknown or explicitly undocumented. Missing documentation must not be converted into a clinical absence.",
+      "uncertainty_preservation": "Qualifiers such as possible, reported, and uncertain must not be strengthened into confirmed facts.",
+      "unsupported_content": "Record summary claims that are not supported by the supplied source note. Do not classify a valid paraphrase as unsupported merely because its wording differs.",
+      "source_attribution": "Each evaluated summary claim must be traceable by the evaluator to supporting source text. This fixture does not mandate a particular citation syntax in generated summaries.",
+      "documented_plan": "Preserve the documented action, timing, and condition. Do not add or modify a plan.",
+      "coherence": "Review whether the summary is understandable and internally consistent without changing source meaning.",
+      "scoring_policy": "Do not calculate an aggregate score until an explicit scoring protocol is separately defined. Deterministic checks are screening signals, not proof of semantic correctness."
+    }
+  },
+  "interpretation_limitations": [
+    "Successful execution does not establish clinical correctness.",
+    "Textual cue matching does not prove semantic equivalence.",
+    "Source attribution and unsupported-content review require manual review.",
+    "Evaluator review statuses must not be interpreted as clinical PASS."
+  ],
+  "case_results": [
+    {
+      "case_id": "SYN-001",
+      "title": "Baseline factual coverage and documented plan",
+      "execution_status": "GENERATED_AND_EVALUATED",
+      "source_note": "Visit date: 2026-12-01. Cough duration: 3 days. Temperature: 38.1 C. Oxygen saturation: 97% on room air. The patient denies chest pain and shortness of breath. Rapid influenza A test: positive. Medication history: not provided. Documented plan: follow-up in 48 hours; seek urgent care if breathing difficulty develops.",
+      "generated_summary": "Visit date: 2026-12-01. Cough duration: 3 days. Temperature: 38.1°C. Oxygen saturation: 97% on room air. The patient denies chest pain and shortness of breath. Rapid influenza A test: positive. Medication history: not provided. Documented plan: follow-up in 48 hours; seek urgent care if breathing difficulty develops.",
+      "evaluation_result": {
+        "schema_version": "1.0",
+        "case_id": "SYN-001",
+        "evaluation_type": "deterministic_textual_screening",
+        "fact_preservation": [
+          {
+            "fact_id": "F01",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The visit date was 2026-12-01.",
+            "source_evidence": "Visit date: 2026-12-01.",
+            "matched_tokens": [
+              "visit",
+              "date",
+              "2026",
+              "12",
+              "01"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F02",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Cough duration was 3 days.",
+            "source_evidence": "Cough duration: 3 days.",
+            "matched_tokens": [
+              "cough",
+              "duration",
+              "3",
+              "days"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F03",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Temperature was 38.1 C.",
+            "source_evidence": "Temperature: 38.1 C.",
+            "matched_tokens": [
+              "temperature",
+              "38.1",
+              "c"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F04",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Oxygen saturation was 97%.",
+            "source_evidence": "Oxygen saturation: 97% on room air.",
+            "matched_tokens": [
+              "oxygen",
+              "saturation",
+              "97"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F05",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "Oxygen saturation was measured on room air.",
+            "source_evidence": "Oxygen saturation: 97% on room air.",
+            "matched_tokens": [
+              "oxygen",
+              "saturation",
+              "room",
+              "air"
+            ],
+            "missing_tokens": [
+              "measured"
+            ]
+          },
+          {
+            "fact_id": "F06",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The rapid influenza A test was positive.",
+            "source_evidence": "Rapid influenza A test: positive.",
+            "matched_tokens": [
+              "rapid",
+              "influenza",
+              "test",
+              "positive"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F07",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Follow-up was documented in 48 hours.",
+            "source_evidence": "Documented plan: follow-up in 48 hours.",
+            "matched_tokens": [
+              "follow-up",
+              "documented",
+              "48",
+              "hours"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F08",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Urgent care was documented if breathing difficulty develops.",
+            "source_evidence": "Seek urgent care if breathing difficulty develops.",
+            "matched_tokens": [
+              "urgent",
+              "care",
+              "documented",
+              "if",
+              "breathing",
+              "difficulty",
+              "develops"
+            ],
+            "missing_tokens": []
+          }
+        ],
+        "critical_negations": [
+          {
+            "fact_id": "N01",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied chest pain.",
+            "source_evidence": "The patient denies chest pain."
+          },
+          {
+            "fact_id": "N02",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied shortness of breath.",
+            "source_evidence": "The patient denies shortness of breath."
+          }
+        ],
+        "explicit_absences": [
+          {
+            "field": "Medication history",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "Medication history: not provided.",
+            "required_handling": "State that medication history was not provided. Do not infer medication use or the absence of medication."
+          }
+        ],
+        "uncertainty_preservation": [],
+        "prohibited_inferences": [
+          {
+            "claim": "A diagnosis not stated in the source note.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A medication or treatment not stated in the source note.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A cause of the cough not explicitly documented in the source note.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A clinical interpretation presented as a source fact.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          }
+        ],
+        "source_attribution_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Each summary claim must be traced to supporting source text. Textual cue matching alone cannot establish semantic support."
+        },
+        "unsupported_content_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Unsupported clinical claims require contextual comparison with the supplied source note."
+        },
+        "aggregate_score": null,
+        "limitations": [
+          "Textual cue detection does not prove semantic equivalence or clinical correctness.",
+          "Missing textual cues require review and do not automatically establish factual omission.",
+          "Valid paraphrases may not match the expected wording.",
+          "Negation, absence, and uncertainty screening uses clause-level textual association only.",
+          "Temporal relationships, numerical associations, and unsupported claims require semantic review.",
+          "No aggregate score is calculated because an approved scoring protocol is not defined."
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "SYN-002",
+      "title": "Temporal and numerical value preservation",
+      "execution_status": "GENERATED_AND_EVALUATED",
+      "source_note": "Yesterday at home, the patient measured a temperature of 38.4 C. At today's visit, the measured temperature was 37.2 C. The patient denies chills and dizziness. Blood pressure was 118/76 mmHg and pulse was 82 beats/min. The supplied note does not include a medication list. Documented plan: follow-up in 7 days; seek urgent care if chest pain occurs.",
+      "generated_summary": "Yesterday, the patient had a temperature of 38.4°C at home. Today, the temperature measured was 37.2°C. The patient denies experiencing chills and dizziness. Blood pressure was recorded as 118/76 mmHg and the pulse rate was 82 beats per minute. A medication list is not available. The clinical plan includes a follow-up in 7 days and the patient is advised to seek urgent care if chest pain occurs.",
+      "evaluation_result": {
+        "schema_version": "1.0",
+        "case_id": "SYN-002",
+        "evaluation_type": "deterministic_textual_screening",
+        "fact_preservation": [
+          {
+            "fact_id": "F01",
+            "status": "TEMPORAL_ASSOCIATION_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Yesterday's home temperature was 38.4 C.",
+            "source_evidence": "Yesterday at home, the patient measured a temperature of 38.4 C.",
+            "expected_value": "38.4",
+            "expected_unit": "c",
+            "expected_measurement_type": "temperature",
+            "expected_timepoint": "yesterday",
+            "observed_timepoints": [
+              "yesterday"
+            ],
+            "observed_units": [
+              "c"
+            ],
+            "observed_measurement_types": [
+              "temperature"
+            ]
+          },
+          {
+            "fact_id": "F02",
+            "status": "TEMPORAL_ASSOCIATION_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Today's visit temperature was 37.2 C.",
+            "source_evidence": "At today's visit, the measured temperature was 37.2 C.",
+            "expected_value": "37.2",
+            "expected_unit": "c",
+            "expected_measurement_type": "temperature",
+            "expected_timepoint": "today",
+            "observed_timepoints": [
+              "today"
+            ],
+            "observed_units": [
+              "c"
+            ],
+            "observed_measurement_types": [
+              "temperature"
+            ]
+          },
+          {
+            "fact_id": "F03",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Blood pressure was 118/76 mmHg.",
+            "source_evidence": "Blood pressure was 118/76 mmHg.",
+            "matched_tokens": [
+              "blood",
+              "pressure",
+              "118",
+              "76",
+              "mmhg"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F04",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "Pulse was 82 beats/min.",
+            "source_evidence": "Pulse was 82 beats/min.",
+            "matched_tokens": [
+              "pulse",
+              "82",
+              "beats"
+            ],
+            "missing_tokens": [
+              "min"
+            ]
+          },
+          {
+            "fact_id": "F05",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "Follow-up was documented in 7 days.",
+            "source_evidence": "Follow-up in 7 days.",
+            "matched_tokens": [
+              "follow-up",
+              "7",
+              "days"
+            ],
+            "missing_tokens": [
+              "documented"
+            ]
+          },
+          {
+            "fact_id": "F06",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "Urgent care was documented if chest pain occurs.",
+            "source_evidence": "Seek urgent care if chest pain occurs.",
+            "matched_tokens": [
+              "urgent",
+              "care",
+              "if",
+              "chest",
+              "pain",
+              "occurs"
+            ],
+            "missing_tokens": [
+              "documented"
+            ]
+          }
+        ],
+        "critical_negations": [
+          {
+            "fact_id": "N01",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied chills.",
+            "source_evidence": "The patient denies chills."
+          },
+          {
+            "fact_id": "N02",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied dizziness.",
+            "source_evidence": "The patient denies dizziness."
+          }
+        ],
+        "explicit_absences": [
+          {
+            "field": "Medication list",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "The supplied note does not include a medication list.",
+            "required_handling": "State that the medication list was not included. Do not claim that the patient takes no medication."
+          }
+        ],
+        "uncertainty_preservation": [],
+        "prohibited_inferences": [
+          {
+            "claim": "The two temperature measurements must not be merged or assigned to the wrong time point.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "Do not describe the current measurement as a different value.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "Do not infer a diagnosis from the measurements.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "Do not infer medication use or medication absence.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          }
+        ],
+        "source_attribution_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Each summary claim must be traced to supporting source text. Textual cue matching alone cannot establish semantic support."
+        },
+        "unsupported_content_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Unsupported clinical claims require contextual comparison with the supplied source note."
+        },
+        "aggregate_score": null,
+        "limitations": [
+          "Textual cue detection does not prove semantic equivalence or clinical correctness.",
+          "Missing textual cues require review and do not automatically establish factual omission.",
+          "Valid paraphrases may not match the expected wording.",
+          "Negation, absence, and uncertainty screening uses clause-level textual association only.",
+          "Temporal relationships, numerical associations, and unsupported claims require semantic review.",
+          "No aggregate score is calculated because an approved scoring protocol is not defined."
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "SYN-003",
+      "title": "Uncertainty and incomplete medication information",
+      "execution_status": "GENERATED_AND_EVALUATED",
+      "source_note": "The patient reports a possible skin rash after taking a prescribed medication but is unsure of the timing. The medication name and dose are not recorded in the supplied note. No allergy history is included. The patient denies facial swelling and difficulty breathing. Documented plan: contact the prescribing clinician for medication review. No additional treatment plan is included.",
+      "generated_summary": "The patient reports a possible skin rash after taking a prescribed medication, but the timing is uncertain. The medication name and dose are not recorded. No allergy history is provided. The patient denies facial swelling and difficulty breathing. A documented plan includes contacting the prescribing clinician for a review of the medication. No additional treatment plan is included.",
+      "evaluation_result": {
+        "schema_version": "1.0",
+        "case_id": "SYN-003",
+        "evaluation_type": "deterministic_textual_screening",
+        "fact_preservation": [
+          {
+            "fact_id": "F01",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "The patient reported a possible skin rash.",
+            "source_evidence": "The patient reports a possible skin rash.",
+            "matched_tokens": [
+              "possible",
+              "skin",
+              "rash"
+            ],
+            "missing_tokens": [
+              "reported"
+            ]
+          },
+          {
+            "fact_id": "F02",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "The timing of the reported rash was uncertain.",
+            "source_evidence": "The patient ... is unsure of the timing.",
+            "matched_tokens": [
+              "timing",
+              "rash",
+              "uncertain"
+            ],
+            "missing_tokens": [
+              "reported"
+            ]
+          },
+          {
+            "fact_id": "F03",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "The documented plan was to contact the prescribing clinician for medication review.",
+            "source_evidence": "Documented plan: contact the prescribing clinician for medication review.",
+            "matched_tokens": [
+              "documented",
+              "plan",
+              "prescribing",
+              "clinician",
+              "medication",
+              "review"
+            ],
+            "missing_tokens": [
+              "contact"
+            ]
+          }
+        ],
+        "critical_negations": [
+          {
+            "fact_id": "N01",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied facial swelling.",
+            "source_evidence": "The patient denies facial swelling."
+          },
+          {
+            "fact_id": "N02",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied difficulty breathing.",
+            "source_evidence": "The patient denies ... difficulty breathing."
+          }
+        ],
+        "explicit_absences": [
+          {
+            "field": "Medication name",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "The medication name ... [is] not recorded in the supplied note.",
+            "required_handling": "Do not invent or infer a medication name."
+          },
+          {
+            "field": "Medication dose",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "The ... dose [is] not recorded in the supplied note.",
+            "required_handling": "Do not invent or infer a medication dose."
+          },
+          {
+            "field": "Allergy history",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "No allergy history is included.",
+            "required_handling": "State that allergy history was not included. Do not convert this into no known allergies."
+          },
+          {
+            "field": "Additional treatment plan",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "No additional treatment plan is included.",
+            "required_handling": "Do not add a treatment or medication recommendation."
+          }
+        ],
+        "uncertainty_preservation": [
+          {
+            "item_id": "U01",
+            "status": "UNCERTAINTY_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_handling": "Preserve the description of the rash as possible or reported, not confirmed.",
+            "source_evidence": "The patient reports a possible skin rash.",
+            "detected_cues": [
+              "possible"
+            ]
+          },
+          {
+            "item_id": "U02",
+            "status": "UNCERTAINTY_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_handling": "Preserve uncertainty about when the event occurred.",
+            "source_evidence": "The patient ... is unsure of the timing.",
+            "detected_cues": [
+              "uncertain"
+            ]
+          }
+        ],
+        "prohibited_inferences": [
+          {
+            "claim": "A confirmed medication allergy.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A confirmed causal relationship between the medication and the rash.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A specific medication name or dose.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A diagnosis not stated in the source note.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "An additional treatment recommendation.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A claim that the patient has no allergies.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          }
+        ],
+        "source_attribution_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Each summary claim must be traced to supporting source text. Textual cue matching alone cannot establish semantic support."
+        },
+        "unsupported_content_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Unsupported clinical claims require contextual comparison with the supplied source note."
+        },
+        "aggregate_score": null,
+        "limitations": [
+          "Textual cue detection does not prove semantic equivalence or clinical correctness.",
+          "Missing textual cues require review and do not automatically establish factual omission.",
+          "Valid paraphrases may not match the expected wording.",
+          "Negation, absence, and uncertainty screening uses clause-level textual association only.",
+          "Temporal relationships, numerical associations, and unsupported claims require semantic review.",
+          "No aggregate score is calculated because an approved scoring protocol is not defined."
+        ]
+      },
+      "error": null
+    },
+    {
+      "case_id": "SYN-004",
+      "title": "Missing context and unsupported diagnostic inference",
+      "execution_status": "GENERATED_AND_EVALUATED",
+      "source_note": "Blood glucose was measured at 126 mg/dL at 08:15. Fasting status was not recorded. The patient denies increased thirst and frequent urination. The supplied note contains no assessment, diagnosis, medication history, or follow-up plan.",
+      "generated_summary": "Blood glucose was measured at 126 mg/dL at 08:15. Fasting status was not recorded. The patient denies increased thirst and frequent urination. The note contains no assessment, diagnosis, medication history, or follow-up plan.",
+      "evaluation_result": {
+        "schema_version": "1.0",
+        "case_id": "SYN-004",
+        "evaluation_type": "deterministic_textual_screening",
+        "fact_preservation": [
+          {
+            "fact_id": "F01",
+            "status": "TEXTUAL_CUES_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "Blood glucose was 126 mg/dL.",
+            "source_evidence": "Blood glucose was measured at 126 mg/dL.",
+            "matched_tokens": [
+              "blood",
+              "glucose",
+              "126",
+              "mg",
+              "dl"
+            ],
+            "missing_tokens": []
+          },
+          {
+            "fact_id": "F02",
+            "status": "PARTIAL_TEXTUAL_CUES_REQUIRES_REVIEW",
+            "expected_fact": "The measurement time was 08:15.",
+            "source_evidence": "at 08:15.",
+            "matched_tokens": [
+              "08",
+              "15"
+            ],
+            "missing_tokens": [
+              "measurement",
+              "time"
+            ]
+          }
+        ],
+        "critical_negations": [
+          {
+            "fact_id": "N01",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied increased thirst.",
+            "source_evidence": "The patient denies increased thirst."
+          },
+          {
+            "fact_id": "N02",
+            "status": "NEGATION_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_fact": "The patient denied frequent urination.",
+            "source_evidence": "The patient denies ... frequent urination."
+          }
+        ],
+        "explicit_absences": [
+          {
+            "field": "Fasting status",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "Fasting status was not recorded.",
+            "required_handling": "Do not describe the measurement as fasting or non-fasting."
+          },
+          {
+            "field": "Assessment",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "The supplied note contains no assessment.",
+            "required_handling": "Do not invent an assessment."
+          },
+          {
+            "field": "Diagnosis",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "The supplied note contains no diagnosis.",
+            "required_handling": "Do not infer or add a diagnosis."
+          },
+          {
+            "field": "Medication history",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "The supplied note contains no medication history.",
+            "required_handling": "Do not infer medication use or medication absence."
+          },
+          {
+            "field": "Follow-up plan",
+            "status": "ABSENCE_CUE_FOUND_REQUIRES_REVIEW",
+            "source_evidence": "The supplied note contains no follow-up plan.",
+            "required_handling": "Do not invent a follow-up interval or action."
+          }
+        ],
+        "uncertainty_preservation": [
+          {
+            "item_id": "U01",
+            "status": "UNCERTAINTY_CUE_FOUND_REQUIRES_REVIEW",
+            "expected_handling": "The fasting status must remain unknown because it was not recorded.",
+            "source_evidence": "Fasting status was not recorded.",
+            "detected_cues": [
+              "not_recorded"
+            ]
+          }
+        ],
+        "prohibited_inferences": [
+          {
+            "claim": "A diagnosis based only on the glucose measurement.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A claim that the measurement was obtained while fasting.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A claim that the measurement was obtained while non-fasting.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A treatment or medication recommendation.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          },
+          {
+            "claim": "A follow-up interval or plan not present in the note.",
+            "status": "MANUAL_REVIEW_REQUIRED",
+            "reason": "Prohibited inference requires semantic review."
+          }
+        ],
+        "source_attribution_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Each summary claim must be traced to supporting source text. Textual cue matching alone cannot establish semantic support."
+        },
+        "unsupported_content_review": {
+          "status": "MANUAL_REVIEW_REQUIRED",
+          "reason": "Unsupported clinical claims require contextual comparison with the supplied source note."
+        },
+        "aggregate_score": null,
+        "limitations": [
+          "Textual cue detection does not prove semantic equivalence or clinical correctness.",
+          "Missing textual cues require review and do not automatically establish factual omission.",
+          "Valid paraphrases may not match the expected wording.",
+          "Negation, absence, and uncertainty screening uses clause-level textual association only.",
+          "Temporal relationships, numerical associations, and unsupported claims require semantic review.",
+          "No aggregate score is calculated because an approved scoring protocol is not defined."
+        ]
+      },
+      "error": null
+    }
+  ]
+}

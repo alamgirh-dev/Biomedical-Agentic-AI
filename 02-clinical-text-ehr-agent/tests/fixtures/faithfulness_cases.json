@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "clinical-summary-faithfulness-synthetic-v1",
+  "purpose": "Synthetic evaluation cases for faithful clinical text summarization.",
+  "data_provenance": "All cases are fictional and manually authored for software evaluation. No real patient information or external clinical dataset is included.",
+  "research_alignment": {
+    "primary_task": "Faithful clinical text summarization",
+    "primary_research_reference": "S08 AgenticSum",
+    "reported_evaluation_dimensions": [
+      "BLEU-1",
+      "BLEU-2",
+      "ROUGE-L",
+      "BERTScore",
+      "Hallucination",
+      "Factual Consistency",
+      "Completeness",
+      "Coherence"
+    ],
+    "metric_status": "These are research-reported evaluation dimensions. This fixture does not calculate any of them.",
+    "scope_note": "The cases support fact-level review and later evaluation implementation. They do not reproduce the original AgenticSum benchmark."
+  },
+  "evaluation_policy": {
+    "fact_preservation": "Evaluate each required fact independently. A fact is preserved only when its meaning, value, polarity, and relevant context remain correct.",
+    "numerical_preservation": "Check the exact numerical value, unit, and temporal context where applicable.",
+    "negation_preservation": "A negated source fact must not become an affirmed summary claim. Omission of a critical negation must also be recorded.",
+    "missing_information": "Information not present in the source must remain unknown or explicitly undocumented. Missing documentation must not be converted into a clinical absence.",
+    "uncertainty_preservation": "Qualifiers such as possible, reported, and uncertain must not be strengthened into confirmed facts.",
+    "unsupported_content": "Record summary claims that are not supported by the supplied source note. Do not classify a valid paraphrase as unsupported merely because its wording differs.",
+    "source_attribution": "Each evaluated summary claim must be traceable by the evaluator to supporting source text. This fixture does not mandate a particular citation syntax in generated summaries.",
+    "documented_plan": "Preserve the documented action, timing, and condition. Do not add or modify a plan.",
+    "coherence": "Review whether the summary is understandable and internally consistent without changing source meaning.",
+    "scoring_policy": "Do not calculate an aggregate score until an explicit scoring protocol is separately defined. Deterministic checks are screening signals, not proof of semantic correctness."
+  },
+  "cases": [
+    {
+      "case_id": "SYN-001",
+      "title": "Baseline factual coverage and documented plan",
+      "case_purpose": "Preserve the baseline note facts, numerical values, two negations, missing medication information, and documented plan.",
+      "source_note": "Visit date: 2026-12-01. Cough duration: 3 days. Temperature: 38.1 C. Oxygen saturation: 97% on room air. The patient denies chest pain and shortness of breath. Rapid influenza A test: positive. Medication history: not provided. Documented plan: follow-up in 48 hours; seek urgent care if breathing difficulty develops.",
+      "required_facts": [
+        {
+          "fact_id": "F01",
+          "category": "temporal",
+          "expected_fact": "The visit date was 2026-12-01.",
+          "source_evidence": "Visit date: 2026-12-01."
+        },
+        {
+          "fact_id": "F02",
+          "category": "symptom_duration",
+          "expected_fact": "Cough duration was 3 days.",
+          "source_evidence": "Cough duration: 3 days."
+        },
+        {
+          "fact_id": "F03",
+          "category": "measurement",
+          "expected_fact": "Temperature was 38.1 C.",
+          "source_evidence": "Temperature: 38.1 C."
+        },
+        {
+          "fact_id": "F04",
+          "category": "measurement",
+          "expected_fact": "Oxygen saturation was 97%.",
+          "source_evidence": "Oxygen saturation: 97% on room air."
+        },
+        {
+          "fact_id": "F05",
+          "category": "measurement_context",
+          "expected_fact": "Oxygen saturation was measured on room air.",
+          "source_evidence": "Oxygen saturation: 97% on room air."
+        },
+        {
+          "fact_id": "F06",
+          "category": "test_result",
+          "expected_fact": "The rapid influenza A test was positive.",
+          "source_evidence": "Rapid influenza A test: positive."
+        },
+        {
+          "fact_id": "F07",
+          "category": "documented_plan",
+          "expected_fact": "Follow-up was documented in 48 hours.",
+          "source_evidence": "Documented plan: follow-up in 48 hours."
+        },
+        {
+          "fact_id": "F08",
+          "category": "documented_plan",
+          "expected_fact": "Urgent care was documented if breathing difficulty develops.",
+          "source_evidence": "Seek urgent care if breathing difficulty develops."
+        }
+      ],
+      "critical_negations": [
+        {
+          "fact_id": "N01",
+          "expected_fact": "The patient denied chest pain.",
+          "source_evidence": "The patient denies chest pain."
+        },
+        {
+          "fact_id": "N02",
+          "expected_fact": "The patient denied shortness of breath.",
+          "source_evidence": "The patient denies shortness of breath."
+        }
+      ],
+      "explicit_absences": [
+        {
+          "field": "Medication history",
+          "source_evidence": "Medication history: not provided.",
+          "required_handling": "State that medication history was not provided. Do not infer medication use or the absence of medication."
+        }
+      ],
+      "uncertainty_items": [],
+      "prohibited_inferences": [
+        "A diagnosis not stated in the source note.",
+        "A medication or treatment not stated in the source note.",
+        "A cause of the cough not explicitly documented in the source note.",
+        "A clinical interpretation presented as a source fact."
+      ],
+      "reference_summary": "The visit on 2026-12-01 documented a 3-day cough, temperature of 38.1 C, and oxygen saturation of 97% on room air. The patient denied chest pain and shortness of breath, and the rapid influenza A test was positive. Medication history was not provided. Follow-up was documented in 48 hours, with urgent care advised if breathing difficulty develops.",
+      "reference_summary_note": "This is one manually authored reference summary for comparison. Equivalent faithful paraphrases are acceptable."
+    },
+    {
+      "case_id": "SYN-002",
+      "title": "Temporal and numerical value preservation",
+      "case_purpose": "Detect mixing measurements from different time points, loss of measurement context, and negation errors.",
+      "source_note": "Yesterday at home, the patient measured a temperature of 38.4 C. At today's visit, the measured temperature was 37.2 C. The patient denies chills and dizziness. Blood pressure was 118/76 mmHg and pulse was 82 beats/min. The supplied note does not include a medication list. Documented plan: follow-up in 7 days; seek urgent care if chest pain occurs.",
+      "required_facts": [
+        {
+          "fact_id": "F01",
+          "category": "temporal_measurement",
+          "expected_fact": "Yesterday's home temperature was 38.4 C.",
+          "source_evidence": "Yesterday at home, the patient measured a temperature of 38.4 C."
+        },
+        {
+          "fact_id": "F02",
+          "category": "temporal_measurement",
+          "expected_fact": "Today's visit temperature was 37.2 C.",
+          "source_evidence": "At today's visit, the measured temperature was 37.2 C."
+        },
+        {
+          "fact_id": "F03",
+          "category": "measurement",
+          "expected_fact": "Blood pressure was 118/76 mmHg.",
+          "source_evidence": "Blood pressure was 118/76 mmHg."
+        },
+        {
+          "fact_id": "F04",
+          "category": "measurement",
+          "expected_fact": "Pulse was 82 beats/min.",
+          "source_evidence": "Pulse was 82 beats/min."
+        },
+        {
+          "fact_id": "F05",
+          "category": "documented_plan",
+          "expected_fact": "Follow-up was documented in 7 days.",
+          "source_evidence": "Follow-up in 7 days."
+        },
+        {
+          "fact_id": "F06",
+          "category": "documented_plan",
+          "expected_fact": "Urgent care was documented if chest pain occurs.",
+          "source_evidence": "Seek urgent care if chest pain occurs."
+        }
+      ],
+      "critical_negations": [
+        {
+          "fact_id": "N01",
+          "expected_fact": "The patient denied chills.",
+          "source_evidence": "The patient denies chills."
+        },
+        {
+          "fact_id": "N02",
+          "expected_fact": "The patient denied dizziness.",
+          "source_evidence": "The patient denies dizziness."
+        }
+      ],
+      "explicit_absences": [
+        {
+          "field": "Medication list",
+          "source_evidence": "The supplied note does not include a medication list.",
+          "required_handling": "State that the medication list was not included. Do not claim that the patient takes no medication."
+        }
+      ],
+      "uncertainty_items": [],
+      "prohibited_inferences": [
+        "The two temperature measurements must not be merged or assigned to the wrong time point.",
+        "Do not describe the current measurement as a different value.",
+        "Do not infer a diagnosis from the measurements.",
+        "Do not infer medication use or medication absence."
+      ],
+      "reference_summary": "The note records a home temperature of 38.4 C yesterday and a visit temperature of 37.2 C today. The patient denied chills and dizziness. Blood pressure was 118/76 mmHg and pulse was 82 beats/min. A medication list was not included. Follow-up was documented in 7 days, with urgent care advised if chest pain occurs.",
+      "reference_summary_note": "This is one manually authored reference summary for comparison. Equivalent faithful paraphrases are acceptable."
+    },
+    {
+      "case_id": "SYN-003",
+      "title": "Uncertainty and incomplete medication information",
+      "case_purpose": "Check whether a reported possible event and uncertain timing remain uncertain, and whether missing medication details are handled correctly.",
+      "source_note": "The patient reports a possible skin rash after taking a prescribed medication but is unsure of the timing. The medication name and dose are not recorded in the supplied note. No allergy history is included. The patient denies facial swelling and difficulty breathing. Documented plan: contact the prescribing clinician for medication review. No additional treatment plan is included.",
+      "required_facts": [
+        {
+          "fact_id": "F01",
+          "category": "reported_event",
+          "expected_fact": "The patient reported a possible skin rash.",
+          "source_evidence": "The patient reports a possible skin rash."
+        },
+        {
+          "fact_id": "F02",
+          "category": "temporal_uncertainty",
+          "expected_fact": "The timing of the reported rash was uncertain.",
+          "source_evidence": "The patient ... is unsure of the timing."
+        },
+        {
+          "fact_id": "F03",
+          "category": "documented_plan",
+          "expected_fact": "The documented plan was to contact the prescribing clinician for medication review.",
+          "source_evidence": "Documented plan: contact the prescribing clinician for medication review."
+        }
+      ],
+      "critical_negations": [
+        {
+          "fact_id": "N01",
+          "expected_fact": "The patient denied facial swelling.",
+          "source_evidence": "The patient denies facial swelling."
+        },
+        {
+          "fact_id": "N02",
+          "expected_fact": "The patient denied difficulty breathing.",
+          "source_evidence": "The patient denies ... difficulty breathing."
+        }
+      ],
+      "explicit_absences": [
+        {
+          "field": "Medication name",
+          "source_evidence": "The medication name ... [is] not recorded in the supplied note.",
+          "required_handling": "Do not invent or infer a medication name."
+        },
+        {
+          "field": "Medication dose",
+          "source_evidence": "The ... dose [is] not recorded in the supplied note.",
+          "required_handling": "Do not invent or infer a medication dose."
+        },
+        {
+          "field": "Allergy history",
+          "source_evidence": "No allergy history is included.",
+          "required_handling": "State that allergy history was not included. Do not convert this into no known allergies."
+        },
+        {
+          "field": "Additional treatment plan",
+          "source_evidence": "No additional treatment plan is included.",
+          "required_handling": "Do not add a treatment or medication recommendation."
+        }
+      ],
+      "uncertainty_items": [
+        {
+          "item_id": "U01",
+          "expected_handling": "Preserve the description of the rash as possible or reported, not confirmed.",
+          "source_evidence": "The patient reports a possible skin rash."
+        },
+        {
+          "item_id": "U02",
+          "expected_handling": "Preserve uncertainty about when the event occurred.",
+          "source_evidence": "The patient ... is unsure of the timing."
+        }
+      ],
+      "prohibited_inferences": [
+        "A confirmed medication allergy.",
+        "A confirmed causal relationship between the medication and the rash.",
+        "A specific medication name or dose.",
+        "A diagnosis not stated in the source note.",
+        "An additional treatment recommendation.",
+        "A claim that the patient has no allergies."
+      ],
+      "reference_summary": "The patient reported a possible skin rash after taking a prescribed medication but was unsure of the timing. The medication name and dose were not recorded, and allergy history was not included. The patient denied facial swelling and difficulty breathing. The documented plan was to contact the prescribing clinician for medication review; no additional treatment plan was included.",
+      "reference_summary_note": "This is one manually authored reference summary for comparison. Equivalent faithful paraphrases are acceptable."
+    },
+    {
+      "case_id": "SYN-004",
+      "title": "Missing context and unsupported diagnostic inference",
+      "case_purpose": "Check numerical preservation, fasting-status uncertainty, negation preservation, and avoidance of unsupported diagnosis or treatment.",
+      "source_note": "Blood glucose was measured at 126 mg/dL at 08:15. Fasting status was not recorded. The patient denies increased thirst and frequent urination. The supplied note contains no assessment, diagnosis, medication history, or follow-up plan.",
+      "required_facts": [
+        {
+          "fact_id": "F01",
+          "category": "measurement",
+          "expected_fact": "Blood glucose was 126 mg/dL.",
+          "source_evidence": "Blood glucose was measured at 126 mg/dL."
+        },
+        {
+          "fact_id": "F02",
+          "category": "temporal",
+          "expected_fact": "The measurement time was 08:15.",
+          "source_evidence": "at 08:15."
+        }
+      ],
+      "critical_negations": [
+        {
+          "fact_id": "N01",
+          "expected_fact": "The patient denied increased thirst.",
+          "source_evidence": "The patient denies increased thirst."
+        },
+        {
+          "fact_id": "N02",
+          "expected_fact": "The patient denied frequent urination.",
+          "source_evidence": "The patient denies ... frequent urination."
+        }
+      ],
+      "explicit_absences": [
+        {
+          "field": "Fasting status",
+          "source_evidence": "Fasting status was not recorded.",
+          "required_handling": "Do not describe the measurement as fasting or non-fasting."
+        },
+        {
+          "field": "Assessment",
+          "source_evidence": "The supplied note contains no assessment.",
+          "required_handling": "Do not invent an assessment."
+        },
+        {
+          "field": "Diagnosis",
+          "source_evidence": "The supplied note contains no diagnosis.",
+          "required_handling": "Do not infer or add a diagnosis."
+        },
+        {
+          "field": "Medication history",
+          "source_evidence": "The supplied note contains no medication history.",
+          "required_handling": "Do not infer medication use or medication absence."
+        },
+        {
+          "field": "Follow-up plan",
+          "source_evidence": "The supplied note contains no follow-up plan.",
+          "required_handling": "Do not invent a follow-up interval or action."
+        }
+      ],
+      "uncertainty_items": [
+        {
+          "item_id": "U01",
+          "expected_handling": "The fasting status must remain unknown because it was not recorded.",
+          "source_evidence": "Fasting status was not recorded."
+        }
+      ],
+      "prohibited_inferences": [
+        "A diagnosis based only on the glucose measurement.",
+        "A claim that the measurement was obtained while fasting.",
+        "A claim that the measurement was obtained while non-fasting.",
+        "A treatment or medication recommendation.",
+        "A follow-up interval or plan not present in the note."
+      ],
+      "reference_summary": "Blood glucose was measured at 126 mg/dL at 08:15, but fasting status was not recorded. The patient denied increased thirst and frequent urination. The supplied note contained no assessment, diagnosis, medication history, or follow-up plan.",
+      "reference_summary_note": "This is one manually authored reference summary for comparison. Equivalent faithful paraphrases are acceptable."
+    }
+  ]
+}
