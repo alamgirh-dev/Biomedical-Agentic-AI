@@ -4,7 +4,7 @@ A seven-phase, project-first specialization track for building and evaluating bi
 
 Each phase is maintained as a separate project directory. The phases are completed and pushed sequentially; later phases must not be mixed into an earlier phase project.
 
-> **Current progress:** Phase 1 — Biomedical Time-Series Agent is complete within its documented local-prototype scope. Phases 2–7 have not started.
+> **Current progress:** Phase 1 — Biomedical Time-Series Agent is complete within its documented local-prototype scope. Phase 2 — Clinical Text & EHR Agent is accepted as an engineering prototype within its documented synthetic-evaluation scope. Phases 3–7 have not started.
 >
 > These projects are engineering demonstrations, not clinical products. No phase should be described as clinical-grade, clinically validated, production-ready, or as improving patient outcomes without the corresponding evidence.
 
@@ -13,7 +13,7 @@ Each phase is maintained as a separate project directory. The phases are complet
 | Phase | Project | Primary task defined by the roadmap | Status |
 |---|---|---|---|
 | 01 — Time Series | [`01-biomedical-time-series-agent/`](./01-biomedical-time-series-agent/) | ECG signal-classification agent prototype | **Complete — local prototype scope** |
-| 02 — Clinical Text & EHR | `02-clinical-text-ehr-agent/` | Faithful clinical-text summarization agent prototype | Not started |
+| 02 — Clinical Text & EHR | [`02-clinical-text-ehr-agent/`](./02-clinical-text-ehr-agent/) | Faithful clinical-text summarization agent prototype | **Complete — engineering prototype scope** |
 | 03 — Medical Imaging | `03-medical-imaging-agent/` | Radiology-focused medical-image analysis agent prototype | Not started |
 | 04 — Clinical Video | `04-clinical-video-agent/` | A bounded surgical-video reasoning or operating-room workflow task | Not started |
 | 05 — Multimodal | `05-multimodal-biomedical-agent/` | One uncertainty-aware multimodal biomedical task | Not started |
@@ -66,7 +66,29 @@ A phase is not considered complete merely because code exists. Its completion ga
 Biomedical-Agentic-AI/
 ├── README.md
 ├── 01-biomedical-time-series-agent/       # Phase 1 — complete (local prototype scope)
-├── 02-clinical-text-ehr-agent/             # Phase 2 — create when started
+├── 02-clinical-text-ehr-agent/             # Phase 2 — complete (engineering prototype scope)
+│   ├── docs/
+│   │   └── RESEARCH_MAPPING.md
+│   ├── reports/
+│   │   └── evaluation/
+│   │       ├── PHASE_2_FINAL_ASSESSMENT.md
+│   │       └── faithfulness_evaluation_20261227T204347433191Z.json
+│   ├── src/
+│   │   └── clinical_text_ehr_agent/
+│   │       ├── clinical_summarization_agent.py
+│   │       ├── evaluation_runner.py
+│   │       ├── faithfulness_evaluator.py
+│   │       ├── ollama_client.py
+│   │       └── source_fact_extractor.py
+│   ├── tests/
+│   │   ├── fixtures/
+│   │   │   └── faithfulness_cases.json
+│   │   ├── test_clinical_summarization_agent.py
+│   │   ├── test_evaluation_runner.py
+│   │   ├── test_faithfulness_evaluator.py
+│   │   ├── test_ollama_client.py
+│   │   └── test_source_fact_extractor.py
+│   └── pyproject.toml
 ├── 03-medical-imaging-agent/                # Phase 3 — create when started
 ├── 04-clinical-video-agent/                 # Phase 4 — create when started
 ├── 05-multimodal-biomedical-agent/          # Phase 5 — create when started
@@ -85,6 +107,51 @@ The measured agent-routing result was **4/4 across four predefined scenarios**. 
 The classifier smoke test had **0.0000 Exact Match Accuracy** on its 16-record test split. Full-scale training, quantified hallucination rate, and external clinical validation have not been completed. The original study's source-code availability records were inconsistent in the authorized materials; original implementation-code access remains unverified and is documented in the Phase 1 README.
 
 See [`Phase 1 README`](./01-biomedical-time-series-agent/README.md), [`Architecture`](./01-biomedical-time-series-agent/ARCHITECTURE.md), [`Demo`](./01-biomedical-time-series-agent/DEMO.md), and [`LinkedIn post draft`](./01-biomedical-time-series-agent/LINKEDIN_POST.md) for the Phase 1 project documentation.
+
+## Phase 2 notes
+
+Phase 2 implements an independent clinical text summarization
+engineering prototype using local Ollama inference.
+
+The workflow includes:
+
+- Source fact extraction from synthetic clinical text.
+- Two-stage clinical summarization.
+- A separate deterministic clinical faithfulness evaluator.
+- Synthetic evaluation execution and structured JSON reporting.
+
+### Recorded evaluation
+
+The synthetic evaluation used the local Ollama model
+`qwen2.5:3b`.
+
+| Evaluation item | Recorded result |
+|---|---|
+| Evaluation cases | 4 |
+| Cases evaluated | 4 |
+| Execution errors | 0 |
+| Execution status | COMPLETED |
+| Automated project tests | 55 passed |
+| Ruff lint | Passed |
+| Ruff formatting | Passed |
+
+### Evaluation limitations
+
+- The evaluation uses synthetic clinical text only.
+- No real patient data or external research dataset was used.
+- Deterministic textual screening does not establish semantic equivalence or clinical correctness.
+- Source attribution and unsupported-content findings remain subject to manual review.
+- Independent clinical expert validation has not been performed.
+- Original research implementation reproduction is not claimed.
+- Clinical deployment readiness is not established.
+
+Phase 2 is accepted as an engineering prototype within its documented scope. This acceptance must not be interpreted as clinical validation or clinical-grade performance.
+
+### Phase 2 evidence
+
+- [Research Mapping](./02-clinical-text-ehr-agent/docs/RESEARCH_MAPPING.md)
+- [Phase 2 Final Assessment](./02-clinical-text-ehr-agent/reports/evaluation/PHASE_2_FINAL_ASSESSMENT.md)
+- [Synthetic Faithfulness Evaluation Report](./02-clinical-text-ehr-agent/reports/evaluation/faithfulness_evaluation_20261227T204347433191Z.json)
 
 ## Progress policy
 
